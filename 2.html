@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="main-container">
+        <img src="images/logo.svg" alt="logo">
+        <div class="calculator-card">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Bill</label>
+                    <div class="input-wrapper">
+                        <img src="images/icon-dollar.svg" alt="dollar">
+                        <input type="number" id="billInput" placeholder="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="tip-section">
+                    <label>Select Tip %</label>
+                    <div class="tip-grid">
+                        <button class="tip-btn" data-parcent="5">5%</button>
+                        <button class="tip-btn" data-parcent="10">10%</button>
+                        <button class="tip-btn" data-parcent="15">15%</button>
+                        <button class="tip-btn" data-parcent="25">25%</button>
+                        <button class="tip-btn" data-parcent="50">50%</button>
+                        <input type="number" class="custom-tip" placeholder="Custom">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Number of People</label>
+                    <div class="input-wrapper">
+                        <img src="images/icon-person.svg" alt="person">
+                        <input type="number" id="peopleInput" placeholder="0">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-row">
+                    <div class="result-label">
+                        <p class="main-text">Tip Amount</p>
+                        <p class="sub-text">/ person</p>
+                    </div>
+                    <div class="amount" id="tipPerPerson">$4.27</div>
+                </div>
+
+                <div class="result-row">
+                    <div class="result-label">
+                        <p class="main-text">Total</p>
+                        <p class="sub-text">/ person</p>
+                    </div>
+                    <div class="amount" id="totalPerPerson">$32.79</div>
+                </div>
+
+                <button class="reset-btn">RESET</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+
+         const body = document.querySelector('body');
+        const mainContainer = document.querySelector('.main-container');
+        const logo = document.querySelector('.logo');
+        const card = document.querySelector('.calculator-card');
+        const inputSection = document.querySelector('.input-section');
+        const resultSection = document.querySelector('.result-section');
+        const labels = document.querySelectorAll('label');
+        const inputWrappers = document.querySelectorAll('.input-wrapper');
+        const inputs = document.querySelectorAll('input');
+        const tipBtns = document.querySelectorAll('.tip-btn');
+        const customTip = document.querySelector('.custom-tip');
+        const resultRows = document.querySelectorAll('.result-row');
+        const mainTexts = document.querySelectorAll('.main-text');
+        const subTexts = document.querySelectorAll('.sub-text');
+        const amounts = document.querySelectorAll('.amount');
+        const resetBtn = document.querySelector('.reset-btn');
+
+        body.style.backgroundColor = "#C5E4E7";
+        body.style.fontFamily = "'Space Mono', monospace";
+        body.style.margin = "0";
+        body.style.display = "flex";
+        body.style.justifyContent = "center";
+        body.style.paddingTop = "50px";
+
+        mainContainer.style.display = "flex";
+        mainContainer.style.flexDirection = "column";
+        mainContainer.style.alignItems = "center";
+        mainContainer.style.gap = "40px";
+
+        logo.style.width = "80px";
+
+        card.style.backgroundColor = "#FFFFFF";
+        card.style.padding = "32px";
+        card.style.borderRadius = "25px";
+        card.style.display = "flex";
+        card.style.gap = "40px";
+        card.style.maxWidth = "800px";
+        card.style.boxShadow = "0px 32px 43px rgba(79, 166, 175, 0.2)";
+
+        inputSection.style.flex = "1";
+        inputSection.style.display = "flex";
+        inputSection.style.flexDirection = "column";
+        inputSection.style.gap = "32px";
+
+        resultSection.style.flex = "1";
+        resultSection.style.backgroundColor = "#00474B";
+        resultSection.style.borderRadius = "15px";
+        resultSection.style.padding = "40px";
+        resultSection.style.display = "flex";
+        resultSection.style.flexDirection = "column";
+
+
+        labels.forEach(l => {
+            l.style.color = "#5E7A7D";
+            l.style.fontSize = "14px";
+            l.style.display = "block";
+            l.style.marginBottom = "8px";
+        });
+
+
+        inputWrappers.forEach(w => {
+            w.style.backgroundColor = "#F3F8FB";
+            w.style.borderRadius = "5px";
+            w.style.display = "flex";
+            w.style.alignItems = "center";
+            w.style.padding = "0 15px";
+        });
+
+        inputs.forEach(i => {
+            i.style.width = "100%";
+            i.style.border = "none";
+            i.style.backgroundColor = "transparent";
+            i.style.textAlign = "right";
+            i.style.fontSize = "20px";
+            i.style.color = "#00474B";
+            i.style.fontWeight = "700";
+            i.style.padding = "10px";
+            i.style.outline = "none";
+        });
+
+
+        const tipGrid = document.querySelector('.tip-grid');
+        tipGrid.style.display = "grid";
+        tipGrid.style.gridTemplateColumns = "repeat(3, 1fr)";
+        tipGrid.style.gap = "14px";
+
+        tipBtns.forEach(btn => {
+            btn.style.border = "none";
+            btn.style.borderRadius = "5px";
+            btn.style.fontSize = "20px";
+            btn.style.padding = "10px";
+            btn.style.cursor = "pointer";
+            btn.style.fontWeight = "700";
+            
+            if(btn.classList.contains('active')) {
+                btn.style.backgroundColor = "#26C2AE";
+                btn.style.color = "#00474B";
+            } else {
+                btn.style.backgroundColor = "#00474B";
+                btn.style.color = "#FFFFFF";
+            }
+        });
+
+        customTip.style.backgroundColor = "#F3F8FB";
+        customTip.style.textAlign = "center";
+
+
+        resultRows.forEach(row => {
+            row.style.display = "flex";
+            row.style.justifyContent = "space-between";
+            row.style.alignItems = "center";
+            row.style.marginBottom = "35px";
+        });
+
+        mainTexts.forEach(t => {
+            t.style.color = "#FFFFFF";
+            t.style.margin = "0";
+            t.style.fontSize = "14px";
+        });
+
+        subTexts.forEach(t => {
+            t.style.color = "#7F9D9F";
+            t.style.margin = "0";
+            t.style.fontSize = "12px";
+        });
+
+        amounts.forEach(a => {
+            a.style.color = "#26C2AE";
+            a.style.fontSize = "36px";
+            a.style.fontWeight = "700";
+        });
+
+
+        resetBtn.style.marginTop = "auto";
+        resetBtn.style.border = "none";
+        resetBtn.style.backgroundColor = "#26C2AE";
+        resetBtn.style.color = "#00474B";
+        resetBtn.style.padding = "12px";
+        resetBtn.style.borderRadius = "5px";
+        resetBtn.style.fontWeight = "700";
+        resetBtn.style.fontSize = "18px";
+        resetBtn.style.cursor = "pointer";
+
+
+    </script>
+</body>
+</html>
